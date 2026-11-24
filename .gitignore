@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# data and model artifacts
+data/raw/
+data/clean/
+models/
+*.joblib
+
+# local tooling output
+.screenshots/
+*.log
