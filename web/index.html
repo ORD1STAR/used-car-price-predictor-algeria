@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prix voiture DZ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Estimation du prix d'une voiture</h1>
+    <p class="sub">Prix de marché estimé (prix demandé sur les annonces) en Algérie.</p>
+
+    <form id="car-form">
+      <label>Marque <select id="brand" name="brand" required></select></label>
+      <label>Modèle <select id="model" name="model" required></select></label>
+      <label>Année <input id="year" name="year" type="number" min="1980" max="2026" value="2018" required></label>
+      <label>Kilométrage <input id="mileage" name="mileage" type="number" min="0" step="1000" value="90000" required></label>
+      <label>Wilaya <select id="wilaya" name="wilaya" required></select></label>
+      <label>Carburant <select id="fuel" name="fuel"></select></label>
+      <label>Boîte <select id="gearbox" name="gearbox"></select></label>
+      <label>Prix de l'annonce (DA, optionnel) <input id="price" name="price" type="number" min="0" step="10000"></label>
+      <button type="submit" id="submit">Estimer</button>
+    </form>
+
+    <section id="result" hidden>
+      <div class="card">
+        <div class="label">Prix estimé</div>
+        <div class="value" id="predicted"></div>
+      </div>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+"""Training entry point: data -> model file + validation metrics."""
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+from carprice.model import PriceModel
+from carprice.synth import generate_listings
+
+REFERENCE_YEAR = 2026
+DEFAULT_MODEL = Path("models") / "price_model.joblib"
+
+
+def load_listings(path: str | Path | None = None) -> pd.DataFrame:
+    """Read clean listings, or synthetic ones when no file is given."""
+    if path is None:
+        return generate_listings(reference_year=REFERENCE_YEAR)
+    path = Path(path)
+    return pd.read_parquet(path) if path.suffix == ".parquet" else pd.read_csv(path)
+
+
+def mape(y_true, y_pred) -> float:
+    y_true, y_pred = np.asarray(y_true, float), np.asarray(y_pred, float)
+    return float(np.mean(np.abs(y_pred - y_true) / y_true))
+
+
+def train(
+    data_path: str | Path | None = None, model_path: str | Path = DEFAULT_MODEL, seed: int = 0
+) -> dict:
+    df = load_listings(data_path)
+    train_df, val_df = train_test_split(df, test_size=0.2, random_state=seed)
+    model = PriceModel(reference_year=REFERENCE_YEAR).fit(train_df, seed=seed)
+    pred = model.predict(val_df)
+    model.save(model_path)
+    return {
+        "n_train": len(train_df),
+        "n_val": len(val_df),
+        "val_mae_da": float(np.mean(np.abs(pred - val_df["price"]))),
+        "val_mape": mape(val_df["price"], pred),
+    }
