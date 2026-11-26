@@ -17,9 +17,9 @@ Canonical model names from messy titles ("golf7", "GOLF VII", "Golf 7 highline")
 
 ## 3. Price parsing
 Parse raw price text into DA, detecting units.
-- [ ] "245 millions", "2.45 M", "245" (millions of centimes) and "2 450 000 DA" all give 2 450 000
-- [ ] Fake or missing prices (0, 1, 12345, "négociable", "appelez") return `None`
-- [ ] Unit rule is documented and tested on edge values
+- [x] "245 millions", "2.45 M", "245" (millions of centimes) and "2 450 000 DA" all give 2 450 000
+- [x] Fake or missing prices (0, 1, 12345, "négociable", "appelez") return `None`
+- [x] Unit rule is documented and tested on edge values
 
 ## 4. Mileage cleaning
 Fix and reject mileage values using the car age.
