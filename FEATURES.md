@@ -5,9 +5,9 @@ of its acceptance criteria hold and tests cover them.
 
 ## 1. Wilaya normalization
 Map free-text wilaya names to the 58 official wilayas.
-- [ ] Reference list of the 58 official wilayas with their codes
-- [ ] Accents, case, "wilaya de", Arabic names and codes ("16") map to the official name
-- [ ] Unknown values return `None`
+- [x] Reference list of the 58 official wilayas with their codes
+- [x] Accents, case, "wilaya de", Arabic names and codes ("16") map to the official name
+- [x] Unknown values return `None`
 
 ## 2. Model name normalization
 Canonical model names from messy titles ("golf7", "GOLF VII", "Golf 7 highline").
