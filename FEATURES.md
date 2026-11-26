@@ -11,9 +11,9 @@ Map free-text wilaya names to the 58 official wilayas.
 
 ## 2. Model name normalization
 Canonical model names from messy titles ("golf7", "GOLF VII", "Golf 7 highline").
-- [ ] Mapping table of aliases per brand
-- [ ] Roman numerals and missing spaces are handled
-- [ ] Unknown models return `None`, never a wrong guess
+- [x] Mapping table of aliases per brand
+- [x] Roman numerals and missing spaces are handled
+- [x] Unknown models return `None`, never a wrong guess
 
 ## 3. Price parsing
 Parse raw price text into DA, detecting units.
