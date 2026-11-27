@@ -23,9 +23,9 @@ Parse raw price text into DA, detecting units.
 
 ## 4. Mileage cleaning
 Fix and reject mileage values using the car age.
-- [ ] Values written in thousands ("150" for a 10-year-old car) become 150 000
-- [ ] Impossible values (e.g. 400 000 km on a 2-year-old car) are rejected
-- [ ] Missing mileage stays missing
+- [x] Values written in thousands ("150" for a 10-year-old car) become 150 000
+- [x] Impossible values (e.g. 400 000 km on a 2-year-old car) are rejected
+- [x] Missing mileage stays missing
 
 ## 5. Rent, lease and credit filter
 Drop listings that are not plain sales.
