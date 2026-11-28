@@ -53,9 +53,9 @@ Extra features for the model.
 
 ## 9. Baselines
 Reference models before the GBDT.
-- [ ] Median price per (model, year) with brand-level fallback
-- [ ] Linear regression on log price with a few features
-- [ ] Same `predict(df)` interface as the main model
+- [x] Median price per (model, year) with brand-level fallback
+- [x] Linear regression on log price with a few features
+- [x] Same `predict(df)` interface as the main model
 
 ## 10. Evaluation and comparison
 Metrics and a comparison table across models.
