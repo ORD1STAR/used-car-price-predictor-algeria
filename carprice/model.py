@@ -8,8 +8,10 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-CATEGORICAL = ["brand", "model", "wilaya", "fuel", "gearbox"]
-NUMERIC = ["car_age", "mileage"]
+from carprice.features import FLAGS, engineer, rare_models
+
+CATEGORICAL = ["brand", "model_group", "wilaya", "region", "fuel", "gearbox", "seller_type"]
+NUMERIC = ["car_age", "mileage", "km_per_year", *FLAGS]
 FEATURES = CATEGORICAL + NUMERIC
 
 DEFAULT_PARAMS = {
@@ -24,39 +26,38 @@ DEFAULT_PARAMS = {
 }
 
 
-def make_features(df: pd.DataFrame, reference_year: int) -> pd.DataFrame:
-    out = pd.DataFrame(index=df.index)
-    for col in CATEGORICAL:
-        out[col] = df[col].astype(str)
-    out["car_age"] = (reference_year - df["year"]).clip(lower=0)
-    out["mileage"] = df["mileage"].astype(float)
-    return out[FEATURES]
-
-
 @dataclass
 class PriceModel:
     reference_year: int
     params: dict = field(default_factory=lambda: dict(DEFAULT_PARAMS))
     categories: dict[str, list[str]] = field(default_factory=dict)
+    rare: set[str] = field(default_factory=set)
+    known_models: set[str] = field(default_factory=set)
     booster: lgb.LGBMRegressor | None = None
 
-    def _encode(self, x: pd.DataFrame) -> pd.DataFrame:
-        x = x.copy()
+    def features(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Model input matrix with categorical dtypes fixed at training time."""
+        known = self.known_models or None
+        x = engineer(df, self.reference_year, self.rare, known)[FEATURES].copy()
         for col in CATEGORICAL:
-            x[col] = pd.Categorical(x[col], categories=self.categories[col])
+            x[col] = pd.Categorical(x[col].astype(str), categories=self.categories[col])
         return x
 
     def fit(self, df: pd.DataFrame, seed: int = 0) -> "PriceModel":
-        x = make_features(df, self.reference_year)
-        self.categories = {col: sorted(x[col].unique()) for col in CATEGORICAL}
+        self.rare = rare_models(df)
+        self.known_models = set(df["model"])
+        x = engineer(df, self.reference_year, self.rare)
+        self.categories = {col: sorted(x[col].astype(str).unique()) for col in CATEGORICAL}
         self.booster = lgb.LGBMRegressor(random_state=seed, **self.params)
-        self.booster.fit(self._encode(x), np.log(df["price"]))
+        self.booster.fit(self.features(df), np.log(df["price"]))
         return self
+
+    def predict_log(self, df: pd.DataFrame) -> np.ndarray:
+        return self.booster.predict(self.features(df))
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
         """Predicted price in DA."""
-        x = self._encode(make_features(df, self.reference_year))
-        return np.exp(self.booster.predict(x))
+        return np.exp(self.predict_log(df))
 
     def save(self, path: str | Path) -> None:
         path = Path(path)

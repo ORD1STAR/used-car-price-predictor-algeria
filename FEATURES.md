@@ -47,9 +47,9 @@ Detect reposted cars.
 
 ## 8. Feature engineering
 Extra features for the model.
-- [ ] `km_per_year`, region group (north, highlands, south)
-- [ ] Description flags: first hand, imported, full options, accident, papers ok
-- [ ] Rare models (< 20 listings) fall back to `<brand> other`
+- [x] `km_per_year`, region group (north, highlands, south)
+- [x] Description flags: first hand, imported, full options, accident, papers ok
+- [x] Rare models (< 20 listings) fall back to `<brand> other`
 
 ## 9. Baselines
 Reference models before the GBDT.
