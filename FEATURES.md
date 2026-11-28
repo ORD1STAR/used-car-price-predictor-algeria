@@ -41,9 +41,9 @@ Detect reposted cars.
 
 ## 7. Cleaning pipeline and report
 `clean` command: raw JSONL → clean Parquet + cleaning report.
-- [ ] Applies rules 1–6, year range and per-brand 1–99 percentile outlier rule
-- [ ] Report counts removed rows per reason (JSON and markdown)
-- [ ] Raw files are never modified
+- [x] Applies rules 1–6, year range and per-brand 1–99 percentile outlier rule
+- [x] Report counts removed rows per reason (JSON and markdown)
+- [x] Raw files are never modified
 
 ## 8. Feature engineering
 Extra features for the model.

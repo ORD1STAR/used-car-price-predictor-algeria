@@ -18,3 +18,4 @@ models/
 # local tooling output
 .screenshots/
 *.log
+reports/
