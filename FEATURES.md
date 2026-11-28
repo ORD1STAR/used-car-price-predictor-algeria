@@ -29,9 +29,9 @@ Fix and reject mileage values using the car age.
 
 ## 5. Rent, lease and credit filter
 Drop listings that are not plain sales.
-- [ ] Keyword rules in French, Darija and Arabic (location, kra, crédit, تقسيط ...)
-- [ ] Rule returns the matched reason
-- [ ] Normal sale titles are not filtered
+- [x] Keyword rules in French, Darija and Arabic (location, kra, crédit, تقسيط ...)
+- [x] Rule returns the matched reason
+- [x] Normal sale titles are not filtered
 
 ## 6. Duplicate detection
 Detect reposted cars.
