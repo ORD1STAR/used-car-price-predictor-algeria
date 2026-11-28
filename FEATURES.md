@@ -35,9 +35,9 @@ Drop listings that are not plain sales.
 
 ## 6. Duplicate detection
 Detect reposted cars.
-- [ ] Key on (brand, model, year, mileage, wilaya, price, phone hash)
-- [ ] Latest publication is kept
-- [ ] Phone numbers are only used hashed, never stored
+- [x] Key on (brand, model, year, mileage, wilaya, price, phone hash)
+- [x] Latest publication is kept
+- [x] Phone numbers are only used hashed, never stored
 
 ## 7. Cleaning pipeline and report
 `clean` command: raw JSONL → clean Parquet + cleaning report.
