@@ -49,6 +49,18 @@ def random_split(df: pd.DataFrame, seed: int = 0, test_size: float = 0.2):
     return train_test_split(df, test_size=test_size, random_state=seed)
 
 
+def time_split(df: pd.DataFrame, test_share: float = 0.2):
+    """Train on the oldest listings, test on the newest `test_share` by publication date."""
+    if "published_at" not in df.columns or df["published_at"].isna().any():
+        raise ValueError("time split needs a published_at date on every listing")
+    dates = pd.to_datetime(df["published_at"])
+    cutoff = dates.quantile(1 - test_share)
+    train, test = df[dates < cutoff], df[dates >= cutoff]
+    if train.empty or test.empty:
+        raise ValueError("time split produced an empty side, check the dates")
+    return train, test
+
+
 def model_factories(reference_year: int, params: dict | None = None) -> dict[str, Callable]:
     def lgbm():
         model = PriceModel(reference_year=reference_year)
@@ -102,7 +114,10 @@ def run_evaluation(
     seed: int = 0,
     splits: dict[str, Callable] | None = None,
 ) -> dict:
-    splits = splits or {"random": lambda d: random_split(d, seed)}
+    splits = splits or {
+        "random": lambda d: random_split(d, seed),
+        "time": lambda d: time_split(d),
+    }
     all_results = {}
     for name, split in splits.items():
         train_df, test_df = split(df)

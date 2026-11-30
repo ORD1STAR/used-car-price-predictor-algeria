@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from carprice.cli import main
-from carprice.evaluate import breakdown, regression_metrics, run_evaluation
+from carprice.evaluate import breakdown, regression_metrics, run_evaluation, time_split
 from carprice.synth import generate_listings
 
 
@@ -36,3 +36,25 @@ def test_lightgbm_beats_median_baseline(tmp_path):
 def test_evaluate_cli(tmp_path):
     assert main(["evaluate", "--out", str(tmp_path)]) == 0
     assert (tmp_path / "comparison.md").exists()
+
+
+def test_time_split_trains_on_older_listings():
+    df = generate_listings(500, seed=8)
+    train, test = time_split(df, test_share=0.25)
+    assert pd.to_datetime(train["published_at"]).max() < pd.to_datetime(test["published_at"]).min()
+    assert abs(len(test) / len(df) - 0.25) < 0.05
+
+
+def test_time_split_requires_dates():
+    df = generate_listings(50, seed=8).drop(columns=["published_at"])
+    with pytest.raises(ValueError, match="published_at"):
+        time_split(df)
+    with pytest.raises(ValueError, match="published_at"):
+        time_split(generate_listings(50, seed=8).assign(published_at=None))
+
+
+def test_comparison_reports_both_splits(tmp_path):
+    results = run_evaluation(generate_listings(800, seed=9), 2026, tmp_path)
+    assert set(results) == {"random", "time"}
+    text = (tmp_path / "comparison.md").read_text(encoding="utf-8")
+    assert "| time | lightgbm |" in text and "| random | lightgbm |" in text

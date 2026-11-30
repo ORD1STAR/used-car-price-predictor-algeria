@@ -65,9 +65,9 @@ Metrics and a comparison table across models.
 
 ## 11. Time-based split
 Train on older listings, test on the newest.
-- [ ] Split by `published_at` with a configurable cutoff share
-- [ ] Reported next to the random split in the comparison
-- [ ] Rejects data without dates with a clear error
+- [x] Split by `published_at` with a configurable cutoff share
+- [x] Reported next to the random split in the comparison
+- [x] Rejects data without dates with a clear error
 
 ## 12. Hyperparameter search
 Random search with early stopping on a validation set.
