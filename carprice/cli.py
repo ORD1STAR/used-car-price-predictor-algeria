@@ -30,6 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     p_train.add_argument("--model", default=str(DEFAULT_MODEL))
     p_train.add_argument("--seed", type=int, default=0)
 
+    p_eval = sub.add_parser("evaluate", help="compare baselines and LightGBM")
+    p_eval.add_argument("--data", help="clean listings CSV/Parquet (default: synthetic)")
+    p_eval.add_argument("--out", default="reports")
+    p_eval.add_argument("--seed", type=int, default=0)
+
     p_serve = sub.add_parser("serve", help="run the API and web page")
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8000)
@@ -61,6 +66,12 @@ def main(argv: list[str] | None = None) -> int:
         from carprice.train import train
 
         print(json.dumps(train(args.data, args.model, seed=args.seed), indent=2))
+    elif args.command == "evaluate":
+        from carprice.evaluate import run_evaluation
+        from carprice.train import REFERENCE_YEAR, load_listings
+
+        run_evaluation(load_listings(args.data), REFERENCE_YEAR, args.out, seed=args.seed)
+        print(open(f"{args.out}/comparison.md", encoding="utf-8").read())
     elif args.command == "serve":
         import uvicorn
 

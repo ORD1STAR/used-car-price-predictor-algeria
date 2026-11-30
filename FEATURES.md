@@ -59,9 +59,9 @@ Reference models before the GBDT.
 
 ## 10. Evaluation and comparison
 Metrics and a comparison table across models.
-- [ ] MAE (DA), MAPE, R² on log price
-- [ ] Error by price bucket and by brand
-- [ ] `evaluate` command writes `reports/metrics.json` and `reports/comparison.md`
+- [x] MAE (DA), MAPE, R² on log price
+- [x] Error by price bucket and by brand
+- [x] `evaluate` command writes `reports/metrics.json` and `reports/comparison.md`
 
 ## 11. Time-based split
 Train on older listings, test on the newest.
