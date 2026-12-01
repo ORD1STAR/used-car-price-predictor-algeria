@@ -76,10 +76,10 @@ Random search with early stopping on a validation set.
 - [x] Best params saved to JSON and reused by `train --params`
 
 ## 13. Price range (quantile models)
-10% and 90% quantile models for a confidence range.
-- [ ] Range is ordered (low ≤ median ≤ high) for every prediction
-- [ ] Empirical coverage on validation is reported
-- [ ] Saved together with the main model
+10% and 90% quantile models, conformally calibrated, for a confidence range.
+- [x] Range is ordered (low ≤ median ≤ high) for every prediction
+- [x] Empirical coverage on validation is reported
+- [x] Saved together with the main model
 
 ## 14. Verdict logic
 Overpriced / fair / good deal / suspiciously cheap.

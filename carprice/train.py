@@ -36,12 +36,15 @@ def train(
     train_df, val_df = train_test_split(df, test_size=0.2, random_state=seed)
     model = PriceModel(reference_year=REFERENCE_YEAR)
     model.params.update(params or {})
-    model.fit(train_df, seed=seed)
-    pred = model.predict(val_df)
+    model.fit(train_df, seed=seed, with_range=True)
+    low, pred, high = model.predict_range(val_df)
     model.save(model_path)
+    price = val_df["price"].to_numpy()
     return {
         "n_train": len(train_df),
         "n_val": len(val_df),
-        "val_mae_da": float(np.mean(np.abs(pred - val_df["price"]))),
-        "val_mape": mape(val_df["price"], pred),
+        "val_mae_da": float(np.mean(np.abs(pred - price))),
+        "val_mape": mape(price, pred),
+        # share of validation prices inside the 10-90% range (target: about 0.8)
+        "val_range_coverage": float(np.mean((price >= low) & (price <= high))),
     }
