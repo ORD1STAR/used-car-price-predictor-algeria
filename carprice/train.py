@@ -27,11 +27,16 @@ def mape(y_true, y_pred) -> float:
 
 
 def train(
-    data_path: str | Path | None = None, model_path: str | Path = DEFAULT_MODEL, seed: int = 0
+    data_path: str | Path | None = None,
+    model_path: str | Path = DEFAULT_MODEL,
+    seed: int = 0,
+    params: dict | None = None,
 ) -> dict:
     df = load_listings(data_path)
     train_df, val_df = train_test_split(df, test_size=0.2, random_state=seed)
-    model = PriceModel(reference_year=REFERENCE_YEAR).fit(train_df, seed=seed)
+    model = PriceModel(reference_year=REFERENCE_YEAR)
+    model.params.update(params or {})
+    model.fit(train_df, seed=seed)
     pred = model.predict(val_df)
     model.save(model_path)
     return {

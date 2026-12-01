@@ -29,6 +29,13 @@ def main(argv: list[str] | None = None) -> int:
     p_train.add_argument("--data", help="clean listings CSV/Parquet (default: synthetic)")
     p_train.add_argument("--model", default=str(DEFAULT_MODEL))
     p_train.add_argument("--seed", type=int, default=0)
+    p_train.add_argument("--params", help="JSON file written by `tune`")
+
+    p_tune = sub.add_parser("tune", help="random search with early stopping")
+    p_tune.add_argument("--data", help="clean listings CSV/Parquet (default: synthetic)")
+    p_tune.add_argument("--out", default="models/best_params.json")
+    p_tune.add_argument("--iterations", type=int, default=20)
+    p_tune.add_argument("--seed", type=int, default=0)
 
     p_eval = sub.add_parser("evaluate", help="compare baselines and LightGBM")
     p_eval.add_argument("--data", help="clean listings CSV/Parquet (default: synthetic)")
@@ -65,7 +72,20 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "train":
         from carprice.train import train
 
-        print(json.dumps(train(args.data, args.model, seed=args.seed), indent=2))
+        params = None
+        if args.params:
+            from carprice.tune import load_params
+
+            params = load_params(args.params)
+        print(json.dumps(train(args.data, args.model, seed=args.seed, params=params), indent=2))
+    elif args.command == "tune":
+        from carprice.evaluate import random_split
+        from carprice.train import load_listings
+        from carprice.tune import tune
+
+        train_df, _test = random_split(load_listings(args.data), args.seed)
+        result = tune(train_df, args.out, n_iter=args.iterations, seed=args.seed)
+        print(json.dumps(result, indent=2))
     elif args.command == "evaluate":
         from carprice.evaluate import run_evaluation
         from carprice.train import REFERENCE_YEAR, load_listings

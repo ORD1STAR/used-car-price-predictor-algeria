@@ -71,9 +71,9 @@ Train on older listings, test on the newest.
 
 ## 12. Hyperparameter search
 Random search with early stopping on a validation set.
-- [ ] Searches depth/leaves, learning rate, estimators, subsample, colsample, min child samples
-- [ ] Uses early stopping; the test set is never used
-- [ ] Best params saved to JSON and reused by `train --params`
+- [x] Searches depth/leaves, learning rate, estimators, subsample, colsample, min child samples
+- [x] Uses early stopping; the test set is never used
+- [x] Best params saved to JSON and reused by `train --params`
 
 ## 13. Price range (quantile models)
 10% and 90% quantile models for a confidence range.

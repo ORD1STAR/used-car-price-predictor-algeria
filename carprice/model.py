@@ -43,13 +43,22 @@ class PriceModel:
             x[col] = pd.Categorical(x[col].astype(str), categories=self.categories[col])
         return x
 
-    def fit(self, df: pd.DataFrame, seed: int = 0) -> "PriceModel":
+    def fit(
+        self, df: pd.DataFrame, seed: int = 0, eval_df: pd.DataFrame | None = None
+    ) -> "PriceModel":
+        """Fit on `df`; with `eval_df`, stop early when validation error stops improving."""
         self.rare = rare_models(df)
         self.known_models = set(df["model"])
         x = engineer(df, self.reference_year, self.rare)
         self.categories = {col: sorted(x[col].astype(str).unique()) for col in CATEGORICAL}
         self.booster = lgb.LGBMRegressor(random_state=seed, **self.params)
-        self.booster.fit(self.features(df), np.log(df["price"]))
+        fit_kwargs = {}
+        if eval_df is not None:
+            fit_kwargs = {
+                "eval_set": [(self.features(eval_df), np.log(eval_df["price"]))],
+                "callbacks": [lgb.early_stopping(50, verbose=False)],
+            }
+        self.booster.fit(self.features(df), np.log(df["price"]), **fit_kwargs)
         return self
 
     def predict_log(self, df: pd.DataFrame) -> np.ndarray:
