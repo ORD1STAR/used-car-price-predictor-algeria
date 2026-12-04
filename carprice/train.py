@@ -7,10 +7,17 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from carprice.model import PriceModel
+from carprice.similar import SimilarIndex
 from carprice.synth import generate_listings
 
 REFERENCE_YEAR = 2026
 DEFAULT_MODEL = Path("models") / "price_model.joblib"
+
+
+def listings_path_for(model_path: str | Path) -> Path:
+    """Similar-cars index stored next to the model file."""
+    model_path = Path(model_path)
+    return model_path.with_name(model_path.stem + "_listings.parquet")
 
 
 def load_listings(path: str | Path | None = None) -> pd.DataFrame:
@@ -39,6 +46,7 @@ def train(
     model.fit(train_df, seed=seed, with_range=True)
     low, pred, high = model.predict_range(val_df)
     model.save(model_path)
+    SimilarIndex(df).save(listings_path_for(model_path))
     price = val_df["price"].to_numpy()
     return {
         "n_train": len(train_df),

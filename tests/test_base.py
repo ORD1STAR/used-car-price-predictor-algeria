@@ -103,3 +103,20 @@ def test_predict_returns_top_factors(client):
     factors = client.post("/predict", json=car).json()["factors"]
     assert 1 <= len(factors) <= 5
     assert {"feature", "label", "impact_da"} <= set(factors[0])
+
+
+def test_similar_endpoint(client):
+    resp = client.get(
+        "/similar", params={"brand": "Renault", "model": "Clio 4", "year": 2018, "mileage": 90000}
+    )
+    body = resp.json()
+    assert resp.status_code == 200
+    assert body["level"] == "model"
+    assert 1 <= len(body["listings"]) <= 20
+    assert "phone_hash" not in body["listings"][0]
+    assert (
+        client.get(
+            "/similar", params={"brand": "Kia", "model": "Rio", "year": 1900, "mileage": 1}
+        ).status_code
+        == 422
+    )

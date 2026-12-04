@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -13,8 +13,9 @@ from pydantic import BaseModel, Field
 from carprice.catalog import CATALOG, FUELS, GEARBOXES, brands, models_of
 from carprice.explain import explain
 from carprice.model import PriceModel
+from carprice.similar import SimilarIndex
 from carprice.synth import WILAYA_EFFECT
-from carprice.train import DEFAULT_MODEL, train
+from carprice.train import DEFAULT_MODEL, listings_path_for, train
 from carprice.verdict import verdict
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -51,10 +52,10 @@ class Prediction(BaseModel):
     factors: list[Factor] = []
 
 
-def load_model(path: Path) -> PriceModel:
-    if not path.exists():
+def load_model(path: Path) -> tuple[PriceModel, SimilarIndex]:
+    if not path.exists() or not listings_path_for(path).exists():
         train(model_path=path)
-    return PriceModel.load(path)
+    return PriceModel.load(path), SimilarIndex.load(listings_path_for(path))
 
 
 def create_app(model_path: str | Path | None = None) -> FastAPI:
@@ -62,7 +63,7 @@ def create_app(model_path: str | Path | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.model = load_model(model_path)
+        app.state.model, app.state.similar = load_model(model_path)
         yield
 
     app = FastAPI(title="Used-car price predictor (Algeria)", lifespan=lifespan)
@@ -92,6 +93,21 @@ def create_app(model_path: str | Path | None = None) -> FastAPI:
             for f in explain(app.state.model, row)[0]["top"]
         ]
         return result
+
+    @app.get("/similar")
+    def similar(
+        brand: str,
+        model: str,
+        year: int = Query(ge=1980, le=2026),
+        mileage: int = Query(ge=0),
+        fuel: str | None = None,
+        limit: int = Query(20, ge=1, le=20),
+    ) -> dict:
+        nearest, level = app.state.similar.query(brand, model, year, mileage, fuel, k=limit)
+        return {
+            "level": level,
+            "listings": nearest.drop(columns="distance", errors="ignore").to_dict("records"),
+        }
 
     @app.get("/", include_in_schema=False)
     def index() -> FileResponse:

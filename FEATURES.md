@@ -95,9 +95,9 @@ Top factors pushing the price up or down for one car.
 
 ## 16. Similar cars
 Nearest listings for comparison.
-- [ ] Same brand and model first, then year, mileage, fuel (scaled)
-- [ ] `GET /similar` returns up to 20 listings without personal data
-- [ ] Falls back to the brand when the model has few listings
+- [x] Same brand and model first, then year, mileage, fuel (scaled)
+- [x] `GET /similar` returns up to 20 listings without personal data
+- [x] Falls back to the brand when the model has few listings
 
 ## 17. Result card
 Verdict, range and gap in the web page.
