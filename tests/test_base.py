@@ -69,6 +69,16 @@ def test_predict_endpoint(client):
     assert 500_000 < resp.json()["predicted_price"] < 6_000_000
 
 
+def test_predict_returns_range_and_verdict(client):
+    car = {"brand": "Kia", "model": "Rio", "year": 2016, "mileage": 110000, "wilaya": "Alger"}
+    plain = client.post("/predict", json=car).json()
+    assert plain["low"] <= plain["predicted_price"] <= plain["high"]
+    assert plain["verdict"] is None
+    expensive = client.post("/predict", json={**car, "price": plain["high"] * 2}).json()
+    assert expensive["verdict"]["label"] == "overpriced"
+    assert expensive["verdict"]["gap"] > 0.15
+
+
 def test_predict_rejects_unknown_model(client):
     resp = client.post(
         "/predict",

@@ -83,9 +83,9 @@ Random search with early stopping on a validation set.
 
 ## 14. Verdict logic
 Overpriced / fair / good deal / suspiciously cheap.
-- [ ] Thresholds +15%, −15%, −40% as in the plan
-- [ ] Uses the quantile range: inside the range is never "overpriced"
-- [ ] `/predict` returns range, gap and verdict when a price is given
+- [x] Thresholds +15%, −15%, −40% as in the plan
+- [x] Uses the quantile range: inside the range is never "overpriced"
+- [x] `/predict` returns range, gap and verdict when a price is given
 
 ## 15. Explanations
 Top factors pushing the price up or down for one car.

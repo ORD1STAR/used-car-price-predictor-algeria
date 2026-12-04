@@ -14,6 +14,7 @@ from carprice.catalog import CATALOG, FUELS, GEARBOXES, brands, models_of
 from carprice.model import PriceModel
 from carprice.synth import WILAYA_EFFECT
 from carprice.train import DEFAULT_MODEL, train
+from carprice.verdict import verdict
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
@@ -29,8 +30,17 @@ class CarInput(BaseModel):
     price: int | None = Field(default=None, gt=0)
 
 
+class VerdictOut(BaseModel):
+    label: str
+    gap: float
+    message: str
+
+
 class Prediction(BaseModel):
     predicted_price: int
+    low: int
+    high: int
+    verdict: VerdictOut | None = None
 
 
 def load_model(path: Path) -> PriceModel:
@@ -63,8 +73,13 @@ def create_app(model_path: str | Path | None = None) -> FastAPI:
         if car.model not in CATALOG.get(car.brand, {}):
             raise HTTPException(422, f"unknown brand/model: {car.brand} {car.model}")
         row = pd.DataFrame([car.model_dump()])
-        price = float(app.state.model.predict(row)[0])
-        return Prediction(predicted_price=int(round(price, -4)))
+        low, mid, high = (float(v[0]) for v in app.state.model.predict_range(row))
+        result = Prediction(
+            predicted_price=int(round(mid, -4)), low=int(round(low, -4)), high=int(round(high, -4))
+        )
+        if car.price:
+            result.verdict = VerdictOut(**verdict(car.price, mid, low, high).to_dict())
+        return result
 
     @app.get("/", include_in_schema=False)
     def index() -> FileResponse:
