@@ -96,3 +96,10 @@ def test_cli_generate_and_train(tmp_path):
     csv = tmp_path / "l.csv"
     assert main(["generate", "--out", str(csv), "-n", "400"]) == 0
     assert main(["train", "--data", str(csv), "--model", str(tmp_path / "m.joblib")]) == 0
+
+
+def test_predict_returns_top_factors(client):
+    car = {"brand": "Kia", "model": "Rio", "year": 2008, "mileage": 250000, "wilaya": "Alger"}
+    factors = client.post("/predict", json=car).json()["factors"]
+    assert 1 <= len(factors) <= 5
+    assert {"feature", "label", "impact_da"} <= set(factors[0])

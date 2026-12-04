@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from carprice.catalog import CATALOG, FUELS, GEARBOXES, brands, models_of
+from carprice.explain import explain
 from carprice.model import PriceModel
 from carprice.synth import WILAYA_EFFECT
 from carprice.train import DEFAULT_MODEL, train
@@ -36,11 +37,18 @@ class VerdictOut(BaseModel):
     message: str
 
 
+class Factor(BaseModel):
+    feature: str
+    label: str
+    impact_da: int
+
+
 class Prediction(BaseModel):
     predicted_price: int
     low: int
     high: int
     verdict: VerdictOut | None = None
+    factors: list[Factor] = []
 
 
 def load_model(path: Path) -> PriceModel:
@@ -79,6 +87,10 @@ def create_app(model_path: str | Path | None = None) -> FastAPI:
         )
         if car.price:
             result.verdict = VerdictOut(**verdict(car.price, mid, low, high).to_dict())
+        result.factors = [
+            Factor(feature=f["feature"], label=f["label"], impact_da=round(f["impact_da"]))
+            for f in explain(app.state.model, row)[0]["top"]
+        ]
         return result
 
     @app.get("/", include_in_schema=False)

@@ -89,9 +89,9 @@ Overpriced / fair / good deal / suspiciously cheap.
 
 ## 15. Explanations
 Top factors pushing the price up or down for one car.
-- [ ] Uses LightGBM TreeSHAP contributions (`pred_contrib`)
-- [ ] Contributions are converted to DA and sum to the prediction
-- [ ] `/predict` returns the top factors
+- [x] Uses LightGBM TreeSHAP contributions (`pred_contrib`)
+- [x] Contributions are converted to DA and sum to the prediction
+- [x] `/predict` returns the top factors
 
 ## 16. Similar cars
 Nearest listings for comparison.
