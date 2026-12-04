@@ -57,7 +57,7 @@ def test_train_reports_reasonable_error(tmp_path):
 def test_meta_endpoint(client):
     meta = client.get("/meta").json()
     assert "Clio 4" in meta["brands"]["Renault"]
-    assert "Alger" in meta["wilayas"]
+    assert "Alger" in meta["wilayas"] and len(meta["wilayas"]) == 58
 
 
 def test_predict_endpoint(client):

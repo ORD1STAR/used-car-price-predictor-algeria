@@ -12,9 +12,9 @@ from pydantic import BaseModel, Field
 
 from carprice.catalog import CATALOG, FUELS, GEARBOXES, brands, models_of
 from carprice.explain import explain
+from carprice.geo import OFFICIAL_NAMES
 from carprice.model import PriceModel
 from carprice.similar import SimilarIndex
-from carprice.synth import WILAYA_EFFECT
 from carprice.train import DEFAULT_MODEL, listings_path_for, train
 from carprice.verdict import verdict
 
@@ -72,7 +72,7 @@ def create_app(model_path: str | Path | None = None) -> FastAPI:
     def meta() -> dict:
         return {
             "brands": {b: models_of(b) for b in brands()},
-            "wilayas": sorted(WILAYA_EFFECT),
+            "wilayas": sorted(OFFICIAL_NAMES),
             "fuels": list(FUELS),
             "gearboxes": list(GEARBOXES),
         }
