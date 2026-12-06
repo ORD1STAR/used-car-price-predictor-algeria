@@ -1,0 +1,45 @@
+# Site-specific scraper settings. Check the site's terms and robots.txt first,
+# collect only public listing data, and keep the delay at 1 second or more.
+
+[site]
+base_url = "https://www.ouedkniss.com"
+user_agent = "carprice-dz-research/0.1 (+https://github.com/your-name/car-price-dz)"
+delay_s = 1.5
+max_retries = 3
+
+# raw field -> dotted path in the listing JSON returned by the site
+[json_fields]
+listing_id = "id"
+title = "title"
+price_raw = "price.text"
+brand = "specs.brand"
+model = "specs.model"
+year = "specs.year"
+mileage = "specs.mileage"
+fuel = "specs.fuel"
+gearbox = "specs.gearbox"
+engine = "specs.engine"
+wilaya = "location.wilaya"
+commune = "location.commune"
+description = "description"
+published_at = "createdAt"
+n_photos = "photosCount"
+seller_type = "store.type"
+phone = "contact.phone"
+seller_name = "contact.name"
+
+# raw field -> CSS selector for the HTML fallback
+[html_selectors]
+title = "h1.listing-title"
+price_raw = ".listing-price"
+brand = "[data-spec=brand] .value"
+model = "[data-spec=model] .value"
+year = "[data-spec=year] .value"
+mileage = "[data-spec=mileage] .value"
+fuel = "[data-spec=fuel] .value"
+gearbox = "[data-spec=gearbox] .value"
+wilaya = ".listing-location .wilaya"
+description = ".listing-description"
+published_at = "time.published"
+phone = ".contact .phone"
+seller_name = ".contact .name"

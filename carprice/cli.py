@@ -20,6 +20,11 @@ def main(argv: list[str] | None = None) -> int:
     p_raw.add_argument("-n", type=int, default=3000)
     p_raw.add_argument("--seed", type=int, default=0)
 
+    p_scrape = sub.add_parser("scrape", help="collect listings politely into raw JSONL")
+    p_scrape.add_argument("urls_file", help="text file with one listing URL per line")
+    p_scrape.add_argument("--out", default="data/raw/listings.jsonl")
+    p_scrape.add_argument("--config", default=None)
+
     p_clean = sub.add_parser("clean", help="raw JSONL -> clean table + cleaning report")
     p_clean.add_argument("raw", nargs="+")
     p_clean.add_argument("--out", default="data/clean/listings.parquet")
@@ -63,6 +68,14 @@ def main(argv: list[str] | None = None) -> int:
         records = generate_raw_listings(args.n, seed=args.seed)
         write_raw(args.out, records)
         print(f"wrote {len(records)} raw listings to {args.out}")
+    elif args.command == "scrape":
+        from pathlib import Path
+
+        from carprice.scraper import DEFAULT_CONFIG, PoliteClient, ScraperConfig, scrape
+
+        config = ScraperConfig.load(args.config or DEFAULT_CONFIG)
+        urls = [u.strip() for u in Path(args.urls_file).read_text().splitlines() if u.strip()]
+        print(json.dumps(scrape(urls, args.out, PoliteClient(config)), indent=2))
     elif args.command == "clean":
         from carprice.clean import run_cleaning
         from carprice.train import REFERENCE_YEAR

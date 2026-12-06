@@ -1,0 +1,13 @@
+{
+  "id": 3141592,
+  "title": "Volkswagen Golf 7 Highline 2016",
+  "price": {"text": "385 millions"},
+  "specs": {"brand": "Volkswagen", "model": "Golf 7", "year": 2016, "mileage": 142000,
+            "fuel": "Diesel", "gearbox": "manuelle", "engine": "2.0 TDI"},
+  "location": {"wilaya": "Alger", "commune": "Bab Ezzouar"},
+  "description": "Première main, papiers ok",
+  "createdAt": "2026-09-14T10:22:00Z",
+  "photosCount": 8,
+  "store": {"type": "private"},
+  "contact": {"phone": "0550 12 34 56", "name": "Karim B."}
+}

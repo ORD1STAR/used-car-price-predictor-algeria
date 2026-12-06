@@ -113,9 +113,9 @@ SVG charts without external libraries.
 
 ## 19. Scraper
 Polite collector writing raw JSONL.
-- [ ] Respects robots.txt, ≥ 1 s between requests, clear user agent, retry with backoff
-- [ ] Parser for listing JSON/HTML tested on saved sample pages, no network in tests
-- [ ] Seller names and phone numbers are never stored
+- [x] Respects robots.txt, ≥ 1 s between requests, clear user agent, retry with backoff
+- [x] Parser for listing JSON/HTML tested on saved sample pages, no network in tests
+- [x] Seller names and phone numbers are never stored
 
 ## 20. Docker and weekly refresh
 Deployment and a scheduled retrain.
