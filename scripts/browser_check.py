@@ -55,6 +55,14 @@ def check_page(page, url: str) -> list[str]:
     label = page.get_attribute("#verdict", "data-label")
     if label not in {"overpriced", "fair", "good_deal", "suspicious"}:
         problems.append(f"no verdict shown (label={label!r})")
+    page.wait_for_selector("#scatter svg circle.user", timeout=15000)
+    dots = page.locator("#scatter svg circle.dot:not(.user)").count()
+    if dots < 2:
+        problems.append(f"scatter chart has {dots} similar cars")
+    if page.locator("#scatter svg line.predicted-line").count() != 1:
+        problems.append("predicted price line missing")
+    if page.locator("#factors svg rect.bar").count() < 1:
+        problems.append("factor bar chart is empty")
     # a price far above the estimate must be flagged as overpriced
     page.fill("#price", "20000000")
     page.click("#submit")

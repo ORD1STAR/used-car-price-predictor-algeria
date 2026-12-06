@@ -107,9 +107,9 @@ Verdict, range and gap in the web page.
 
 ## 18. Charts
 SVG charts without external libraries.
-- [ ] Scatter of mileage vs price for similar cars, user car highlighted, predicted price line
-- [ ] Bar chart of the top factors (up = green, down = red)
-- [ ] Headless browser check verifies both charts render
+- [x] Scatter of mileage vs price for similar cars, user car highlighted, predicted price line
+- [x] Bar chart of the top factors (up = green, down = red)
+- [x] Headless browser check verifies both charts render
 
 ## 19. Scraper
 Polite collector writing raw JSONL.

@@ -42,9 +42,21 @@
           <div class="value small" id="gap"></div>
         </div>
       </div>
+      <div class="card chart-card">
+        <div class="label">Voitures similaires sur le marché</div>
+        <div id="scatter" class="chart"></div>
+        <div class="legend"><span class="key dot-key"></span> annonces
+          <span class="key user-key"></span> votre voiture
+          <span class="key line-key"></span> prix estimé</div>
+      </div>
+      <div class="card chart-card">
+        <div class="label">Ce qui fait monter ou baisser le prix</div>
+        <div id="factors" class="chart"></div>
+      </div>
     </section>
     <p id="error" class="error" hidden></p>
   </main>
+  <script src="/static/charts.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

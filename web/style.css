@@ -79,3 +79,18 @@ button {
 .card .label { color: var(--muted); font-size: 0.9rem; }
 .card .value { font-size: 2rem; font-weight: 700; }
 .error { color: var(--bad); }
+
+.chart svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.axis { stroke: var(--border); stroke-width: 1; }
+.tick, .axis-label, .bar-label, .bar-value { fill: var(--muted); font-size: 12px; }
+.bar-label { fill: var(--fg); }
+.dot { fill: #8aa4c8; opacity: 0.85; }
+.dot.user { fill: #e8590c; stroke: #fff; stroke-width: 2; opacity: 1; }
+.predicted-line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; }
+.bar.up { fill: var(--accent); }
+.bar.down { fill: var(--bad); }
+.legend { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 4px 0 10px; vertical-align: -1px; }
+.dot-key { background: #8aa4c8; }
+.user-key { background: #e8590c; }
+.line-key { border-radius: 0; height: 2px; vertical-align: 4px; background: var(--accent); }

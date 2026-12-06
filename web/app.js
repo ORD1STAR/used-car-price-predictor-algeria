@@ -23,6 +23,7 @@ async function loadMeta() {
   $("brand").addEventListener("change", updateModels);
   updateModels();
   fillSelect($("wilaya"), meta.wilayas);
+  if (meta.wilayas.includes("Alger")) $("wilaya").value = "Alger";
   fillSelect($("fuel"), meta.fuels);
   fillSelect($("gearbox"), meta.gearboxes);
 }
@@ -56,6 +57,18 @@ async function onSubmit(event) {
     return;
   }
   renderResult(data);
+  barChart($("factors"), data.factors);
+  await renderSimilar(readForm(), data.predicted_price);
+}
+
+async function renderSimilar(car, predicted) {
+  const params = new URLSearchParams({
+    brand: car.brand, model: car.model, year: car.year, mileage: car.mileage, fuel: car.fuel,
+  });
+  const resp = await fetch(`/similar?${params}`);
+  if (!resp.ok) return;
+  const body = await resp.json();
+  scatterChart($("scatter"), body.listings, car, predicted);
 }
 
 function renderResult(data) {
