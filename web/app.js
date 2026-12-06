@@ -55,7 +55,25 @@ async function onSubmit(event) {
     $("error").hidden = false;
     return;
   }
+  renderResult(data);
+}
+
+function renderResult(data) {
   $("predicted").textContent = formatDA(data.predicted_price);
+  $("range").textContent = `${formatDA(data.low)} – ${formatDA(data.high)}`;
+  const verdictBox = $("verdict");
+  if (data.verdict) {
+    verdictBox.className = `verdict verdict-${data.verdict.label}`;
+    verdictBox.dataset.label = data.verdict.label;
+    $("verdict-label").textContent = data.verdict.message;
+    const pct = (data.verdict.gap * 100).toFixed(1);
+    $("gap").textContent = `${data.verdict.gap > 0 ? "+" : ""}${pct} %`;
+    verdictBox.hidden = false;
+    $("gap-card").hidden = false;
+  } else {
+    verdictBox.hidden = true;
+    $("gap-card").hidden = true;
+  }
   $("result").hidden = false;
 }
 

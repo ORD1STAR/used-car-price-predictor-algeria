@@ -25,9 +25,22 @@
     </form>
 
     <section id="result" hidden>
-      <div class="card">
-        <div class="label">Prix estimé</div>
-        <div class="value" id="predicted"></div>
+      <div id="verdict" class="verdict" hidden>
+        <div class="verdict-label" id="verdict-label"></div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Prix estimé</div>
+          <div class="value" id="predicted"></div>
+        </div>
+        <div class="card">
+          <div class="label">Fourchette (10 % – 90 %)</div>
+          <div class="value small" id="range"></div>
+        </div>
+        <div class="card" id="gap-card" hidden>
+          <div class="label">Écart avec l'annonce</div>
+          <div class="value small" id="gap"></div>
+        </div>
       </div>
     </section>
     <p id="error" class="error" hidden></p>

@@ -53,7 +53,23 @@ button {
   cursor: pointer;
 }
 
-#result { margin-top: 20px; }
+#result { margin-top: 20px; display: grid; gap: 12px; }
+#result[hidden] { display: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.value.small { font-size: 1.25rem; }
+
+.verdict {
+  border-radius: 10px;
+  padding: 18px 16px;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+.verdict-overpriced { background: var(--bad); }
+.verdict-fair { background: #2f5d9e; }
+.verdict-good_deal { background: var(--accent); }
+.verdict-suspicious { background: #b26a00; }
 .card {
   background: var(--card);
   border: 1px solid var(--border);

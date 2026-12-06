@@ -50,6 +50,17 @@ def check_page(page, url: str) -> list[str]:
     predicted = page.inner_text("#predicted")
     if "DA" not in predicted:
         problems.append(f"no price shown: {predicted!r}")
+    if "–" not in page.inner_text("#range"):
+        problems.append("price range not shown")
+    label = page.get_attribute("#verdict", "data-label")
+    if label not in {"overpriced", "fair", "good_deal", "suspicious"}:
+        problems.append(f"no verdict shown (label={label!r})")
+    # a price far above the estimate must be flagged as overpriced
+    page.fill("#price", "20000000")
+    page.click("#submit")
+    page.wait_for_function(
+        "document.querySelector('#verdict').dataset.label === 'overpriced'", timeout=15000
+    )
     return problems
 
 

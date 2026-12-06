@@ -101,9 +101,9 @@ Nearest listings for comparison.
 
 ## 17. Result card
 Verdict, range and gap in the web page.
-- [ ] Big verdict with colour per class
-- [ ] Price range shown as "x – y DA"
-- [ ] Headless browser check covers the verdict
+- [x] Big verdict with colour per class
+- [x] Price range shown as "x – y DA"
+- [x] Headless browser check covers the verdict
 
 ## 18. Charts
 SVG charts without external libraries.
