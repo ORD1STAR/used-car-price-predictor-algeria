@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
+
+  # weekly retrain, run by a host cron: docker compose run --rm refresh
+  refresh:
+    build: .
+    profiles: ["jobs"]
+    command: ["python", "-m", "carprice", "refresh", "data/raw/listings.jsonl", "--urls", "data/urls.txt"]
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data

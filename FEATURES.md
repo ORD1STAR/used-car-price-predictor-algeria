@@ -119,6 +119,6 @@ Polite collector writing raw JSONL.
 
 ## 20. Docker and weekly refresh
 Deployment and a scheduled retrain.
-- [ ] Dockerfile and docker-compose.yml (API serving the web page)
-- [ ] `refresh` command: scrape → clean → train → versioned model directory with metrics
-- [ ] New model is only promoted when its MAPE is not worse than the current one
+- [x] Dockerfile and docker-compose.yml (API serving the web page)
+- [x] `refresh` command: scrape → clean → train → versioned model directory with metrics
+- [x] New model is only promoted when its MAPE is not worse than the current one

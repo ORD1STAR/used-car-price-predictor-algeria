@@ -47,6 +47,12 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--out", default="reports")
     p_eval.add_argument("--seed", type=int, default=0)
 
+    p_ref = sub.add_parser("refresh", help="(scrape) -> clean -> train -> versioned model")
+    p_ref.add_argument("raw", nargs="+", help="raw JSONL files (scraped listings are appended)")
+    p_ref.add_argument("--urls", help="listing URLs to scrape first (optional)")
+    p_ref.add_argument("--models", default="models")
+    p_ref.add_argument("--work", default="data")
+
     p_serve = sub.add_parser("serve", help="run the API and web page")
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8000)
@@ -105,6 +111,17 @@ def main(argv: list[str] | None = None) -> int:
 
         run_evaluation(load_listings(args.data), REFERENCE_YEAR, args.out, seed=args.seed)
         print(open(f"{args.out}/comparison.md", encoding="utf-8").read())
+    elif args.command == "refresh":
+        from pathlib import Path
+
+        from carprice.refresh import refresh
+
+        if args.urls and Path(args.urls).exists():
+            from carprice.scraper import PoliteClient, ScraperConfig, scrape
+
+            urls = [u.strip() for u in Path(args.urls).read_text().splitlines() if u.strip()]
+            scrape(urls, args.raw[0], PoliteClient(ScraperConfig.load()))
+        print(json.dumps(refresh(args.raw, args.models, args.work), indent=2))
     elif args.command == "serve":
         import uvicorn
 
